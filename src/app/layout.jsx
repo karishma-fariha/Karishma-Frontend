@@ -1,8 +1,10 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import Navbar from "@/components/layouts/Navbar";
+import Footer from "@/components/layouts/Footer";
 
-const inter= Inter({
-  weight:["400","500","600"]
+const inter = Inter({
+  weight: ["400", "500", "600"]
 })
 
 export const metadata = {
@@ -16,7 +18,17 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${inter.className} antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <header className="lg:py-6 lg:px-10">
+          <Navbar></Navbar>
+        </header>
+        <main>
+          {children}
+        </main>
+        <footer>
+          <Footer></Footer>
+        </footer>
+      </body>
     </html>
   );
 }

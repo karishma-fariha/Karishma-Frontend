@@ -53,6 +53,9 @@
   --radius-selector: 1.5rem;
   --radius-field: 0.5rem;
 }
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
 
 /* Custom background pattern for the scanline effect seen in Figma */
 @utility ppa-hero-gradient {
