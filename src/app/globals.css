@@ -1,26 +1,65 @@
 @import "tailwindcss";
+@plugin "daisyui";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* --- LIGHT THEME --- */
+@plugin "daisyui/theme" {
+  name: "lightPpaTheme";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+
+  /* Background & Surfaces */
+  --color-base-100: oklch(100% 0 0);          /* Pure White */
+  --color-base-200: oklch(96% 0.01 240);      /* Very Light Slate (Secondary buttons) */
+  --color-base-300: oklch(92% 0.02 240);
+  --color-base-content: oklch(15% 0.02 240);  /* Deep Slate Text */
+
+  /* Brand Colors */
+  --color-primary: #2466F2;      /* Vibrant Blue #2563EB */
+  --color-primary-content: oklch(100% 0 0);  /* White text on blue */
+  
+  --color-secondary: oklch(96% 0.01 240);    /* Match base-200 for "Curriculum" button */
+  --color-secondary-content: oklch(15% 0.02 240);
+
+  --color-accent: oklch(75% 0.15 220);       /* Sky Blue for the timer dot */
+
+  /* UI Specs */
+  --radius-selector: 1.5rem;                 /* Rounded video player */
+  --radius-field: 0.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* --- DARK THEME --- */
+@plugin "daisyui/theme" {
+  name: "darkPpaTheme";
+  prefersdark: true;
+  color-scheme: dark;
+
+  /* Background & Surfaces */
+  --color-base-100: oklch(12% 0.03 240);      /* Deep Midnight #020617 */
+  --color-base-200: oklch(18% 0.04 240);      /* Dark Slate #0F172A */
+  --color-base-300: oklch(25% 0.04 240);
+  --color-base-content: oklch(98% 0.01 240);  /* Off-white Text */
+
+  /* Brand Colors */
+  --color-primary: oklch(55% 0.22 260);       /* Vibrant Blue #2563EB */
+  --color-primary-content: oklch(100% 0 0);
+  
+  --color-secondary: oklch(22% 0.04 240);     /* Darker Slate #1E293B */
+  --color-secondary-content: oklch(98% 0.01 240);
+
+  --color-accent: oklch(75% 0.15 220);        /* Sky Blue for the timer dot */
+
+  /* UI Specs */
+  --radius-selector: 1.5rem;
+  --radius-field: 0.5rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom background pattern for the scanline effect seen in Figma */
+@utility ppa-hero-gradient {
+  background: linear-gradient(
+    to bottom, 
+    transparent 20%, 
+    color-mix(in oklch, var(--color-primary) 8%, transparent) 80%,
+    color-mix(in oklch, var(--color-primary) 12%, transparent) 100%
+  );
 }
