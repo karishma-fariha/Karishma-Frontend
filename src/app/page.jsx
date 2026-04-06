@@ -1,9 +1,12 @@
+import Hero from "@/components/home/Hero";
 import Image from "next/image";
 
 export default function Home() {
   return (
    <div className="">
-    <button className="btn btn-primary">CLIck me</button>
+    <section>
+      <Hero></Hero>
+    </section>
    </div>
   );
 }

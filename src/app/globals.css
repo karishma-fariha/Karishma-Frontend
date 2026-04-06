@@ -9,22 +9,21 @@
   color-scheme: light;
 
   /* Background & Surfaces */
-  --color-base-100: oklch(100% 0 0);          /* Pure White */
-  --color-base-200: oklch(96% 0.01 240);      /* Very Light Slate (Secondary buttons) */
-  --color-base-300: oklch(92% 0.02 240);
-  --color-base-content: oklch(15% 0.02 240);  /* Deep Slate Text */
+  --color-base-100: rgb(255, 255, 255);          /* Pure White */
+  --color-base-200: rgb(241, 245, 249);          /* Light Slate #F1F5F9 */
+  --color-base-300: rgb(226, 232, 240);          /* #E2E8F0 */
+  --color-base-content: rgb(15, 23, 42);         /* Dark Slate #0F172A */
 
   /* Brand Colors */
-  --color-primary: #2466F2;      /* Vibrant Blue #2563EB */
-  --color-primary-content: oklch(100% 0 0);  /* White text on blue */
+  --color-primary: rgb(37, 99, 235);             /* Vibrant Blue #2563EB */
+  --color-primary-content: rgb(255, 255, 255);
   
-  --color-secondary: oklch(96% 0.01 240);    /* Match base-200 for "Curriculum" button */
-  --color-secondary-content: oklch(15% 0.02 240);
+  --color-secondary: rgb(241, 245, 249);         /* Match base-200 */
+  --color-secondary-content: rgb(15, 23, 42);
 
-  --color-accent: oklch(75% 0.15 220);       /* Sky Blue for the timer dot */
+  --color-accent: rgb(56, 189, 248);             /* Sky Blue #38BDF8 */
 
-  /* UI Specs */
-  --radius-selector: 1.5rem;                 /* Rounded video player */
+  --radius-selector: 1.5rem;
   --radius-field: 0.5rem;
 }
 
@@ -35,34 +34,45 @@
   color-scheme: dark;
 
   /* Background & Surfaces */
-  --color-base-100: oklch(12% 0.03 240);      /* Deep Midnight #020617 */
-  --color-base-200: oklch(18% 0.04 240);      /* Dark Slate #0F172A */
-  --color-base-300: oklch(25% 0.04 240);
-  --color-base-content: oklch(98% 0.01 240);  /* Off-white Text */
+  --color-base-100: rgb(2, 6, 23);               /* Deep Midnight #020617 */
+  --color-base-200: rgb(15, 23, 42);              /* Dark Slate #0F172A */
+  --color-base-300: rgb(30, 41, 59);              /* #1E293B */
+  --color-base-content: rgb(248, 250, 252);       /* Off-white #F8FAFC */
 
   /* Brand Colors */
-  --color-primary: oklch(55% 0.22 260);       /* Vibrant Blue #2563EB */
-  --color-primary-content: oklch(100% 0 0);
+  --color-primary: rgb(37, 99, 235);              /* Consistent Blue */
+  --color-primary-content: rgb(255, 255, 255);
   
-  --color-secondary: oklch(22% 0.04 240);     /* Darker Slate #1E293B */
-  --color-secondary-content: oklch(98% 0.01 240);
+  --color-secondary: rgb(30, 41, 59);             /* Darker Slate #1E293B */
+  --color-secondary-content: rgb(248, 250, 252);
 
-  --color-accent: oklch(75% 0.15 220);        /* Sky Blue for the timer dot */
+  --color-accent: rgb(56, 189, 248);
 
-  /* UI Specs */
   --radius-selector: 1.5rem;
   --radius-field: 0.5rem;
 }
+
 html {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Custom background pattern for the scanline effect seen in Figma */
-@utility ppa-hero-gradient {
-  background: linear-gradient(
-    to bottom, 
-    transparent 20%, 
-    color-mix(in oklch, var(--color-primary) 8%, transparent) 80%,
-    color-mix(in oklch, var(--color-primary) 12%, transparent) 100%
-  );
+@layer utilities {
+  /* 1. The Matrix/Scanline Layer */
+  .bg-hero-lines {
+    background-image: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03) 1px, 
+      transparent 1px
+    );
+    background-size: 100% 4px; /* Adjust 4px to make lines tighter or wider */
+  }
+
+  /* 2. The Blue Radial Glow Layer */
+  .bg-hero-glow {
+    background: radial-gradient(
+      100% 100% at 50% 0%, 
+      rgba(37, 99, 235, 0.15) 0%, 
+      rgba(37, 99, 235, 0) 100%
+    );
+  }
 }

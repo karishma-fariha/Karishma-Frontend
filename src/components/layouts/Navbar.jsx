@@ -2,7 +2,7 @@ import React from 'react';
 import Logo from './Logo';
 import Link from 'next/link';
 import NavLink from '../buttons/NavLink';
-import { Moon, Sun } from 'lucide-react'; // Import Lucide icons
+import ThemeToggle from '../buttons/ThemeToggle';
 
 const Navbar = () => {
     const nav = (
@@ -44,13 +44,8 @@ const Navbar = () => {
 
                 <div className="navbar-end gap-4">
                     {/* Theme Toggle Button (Glassmorphism style) */}
-                    <div className="bg-base-content/5 p-1 rounded-full flex items-center gap-1 border border-base-content/10">
-                        <button className="btn btn-ghost btn-circle btn-xs hover:bg-transparent text-base-content">
-                            <Moon size={16} strokeWidth={2.5} />
-                        </button>
-                        <button className="btn btn-circle btn-xs bg-base-content/10 border-none shadow-sm text-base-content">
-                            <Sun size={16} strokeWidth={2.5} />
-                        </button>
+                    <div >
+                        <ThemeToggle></ThemeToggle>
                     </div>
 
                     <Link className='btn btn-primary py-2 px-6 rounded-xl hidden sm:flex normal-case' href={"/login"}>

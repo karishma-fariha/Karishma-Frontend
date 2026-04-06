@@ -2,6 +2,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/layouts/Navbar";
 import Footer from "@/components/layouts/Footer";
+import { ThemeProvider } from "./context/ThemeContext";
 
 const inter = Inter({
   weight: ["400", "500", "600"]
@@ -19,15 +20,21 @@ export default function RootLayout({ children }) {
       className={`${inter.className} antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <ThemeProvider>
         <header className="lg:py-6 lg:px-10">
+          
           <Navbar></Navbar>
+          
         </header>
         <main>
           {children}
+          
         </main>
+        
         <footer>
           <Footer></Footer>
         </footer>
+        </ThemeProvider>
       </body>
     </html>
   );

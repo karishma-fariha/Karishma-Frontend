@@ -4,10 +4,33 @@ import React from 'react';
 
 const Logo = () => {
     return (
-        <Link href={"/"} className='flex items-center gap-2'>
-            <Image alt='logo' src={"/assets/Vector (1).png"} width={30} height={31}></Image>
-            <Image alt='title' src={"/assets/PPA.png"} height={21} width={38}></Image>
-        </Link>
+        <div className="flex items-center gap-2 cursor-pointer group">
+      {/* The Icon (Manual SVG for exact match) */}
+      <svg 
+        width="30" 
+        height="31" 
+        viewBox="0 0 24 24" 
+        fill="none" 
+        stroke="currentColor" 
+        strokeWidth="2.5" 
+        strokeLinecap="round" 
+        className="text-base-content"
+      >
+        <line x1="12" y1="2" x2="12" y2="6"></line>
+        <line x1="12" y1="18" x2="12" y2="22"></line>
+        <line x1="4.93" y1="4.93" x2="7.76" y2="7.76"></line>
+        <line x1="16.24" y1="16.24" x2="19.07" y2="19.07"></line>
+        <line x1="2" y1="12" x2="6" y2="12"></line>
+        <line x1="18" y1="12" x2="22" y2="12"></line>
+        <line x1="4.93" y1="19.07" x2="7.76" y2="16.24"></line>
+        <line x1="16.24" y1="7.76" x2="19.07" y2="4.93"></line>
+      </svg>
+
+      {/* The Text */}
+      <span className="text-2xl font-medium font-serif tracking-tight text-base-content">
+        PPA
+      </span>
+    </div>
     );
 };
 
