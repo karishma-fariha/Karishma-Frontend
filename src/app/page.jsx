@@ -1,4 +1,5 @@
 import Hero from "@/components/home/Hero";
+import ProblemSection from "@/components/home/ProblemSection";
 import Image from "next/image";
 
 export default function Home() {
@@ -6,6 +7,10 @@ export default function Home() {
    <div className="">
     <section>
       <Hero></Hero>
+    </section>
+    <section>
+      <ProblemSection>
+      </ProblemSection>
     </section>
    </div>
   );
